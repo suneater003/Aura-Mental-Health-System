@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const { JWT_SECRET } = require('../config/jwt');
 const User = require('../models/user');
 
 const authenticateToken = (req, res, next) => {
@@ -9,7 +10,7 @@ const authenticateToken = (req, res, next) => {
     
     if (!token) return res.status(401).json({ message: "Access Denied. No token provided." });
 
-    jwt.verify(token, process.env.JWT_SECRET || 'supersecret_fallback_key', (err, decoded) => {
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
         if (err) return res.status(403).json({ message: "Invalid or expired token." });
         // Handling both userId (from old chat route assumption) and id (from other routes)
         req.user = decoded;
