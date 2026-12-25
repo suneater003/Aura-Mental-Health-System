@@ -1,10 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const { JWT_SECRET } = require('../config/jwt');
 const MoodLog = require('../models/MoodLog');
 const PYTHON_API_URL = process.env.PYTHON_API_URL || 'http://127.0.0.1:8000';
-
-const jwtSecret = process.env.JWT_SECRET || 'aura_secret_key';
 
 // Middleware to authenticate JWT token
 const authenticateToken = (req, res, next) => {
@@ -13,7 +12,7 @@ const authenticateToken = (req, res, next) => {
   
   if (!token) return res.status(401).json({ message: 'No token provided' });
   
-  jwt.verify(token, jwtSecret, (err, user) => {
+  jwt.verify(token, JWT_SECRET, (err, user) => {
     if (err) return res.status(403).json({ message: 'Invalid token' });
     req.user = user;
     next();

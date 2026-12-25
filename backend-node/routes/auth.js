@@ -2,6 +2,7 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const { JWT_SECRET } = require('../config/jwt');
 const User = require('../models/user');
 
 const router = express.Router();
@@ -32,7 +33,7 @@ const authenticateToken = (req, res, next) => {
     
     if (!token) return res.status(401).json({ message: "Access Denied. No token provided." });
 
-    jwt.verify(token, process.env.JWT_SECRET || 'supersecret_fallback_key', (err, decoded) => {
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
         if (err) return res.status(403).json({ message: "Invalid or expired token." });
         req.user = decoded; // Pack the decoded user id to request
         next();
@@ -153,7 +154,7 @@ router.post('/login', async (req, res) => {
         // Generate JWT Token (The Digital ID Card)
         const token = jwt.sign(
             { userId: user._id, username: user.username }, 
-            process.env.JWT_SECRET || 'supersecret_fallback_key', 
+            JWT_SECRET, 
             { expiresIn: '30d' } // Token 30 din tak valid rahega (Offline mode ke liye best)
         );
 
