@@ -1,16 +1,24 @@
-# React + Vite
+# Aura frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React 19 app for [Aura](../README.md), built with Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+| Command | Purpose |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Development server |
+| `npm run build` | Production build in `dist/` |
+| `npm run lint` | ESLint |
+| `npm run preview` | Serve the production build |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Set `VITE_API_BASE_URL` to use an API other than `http://localhost:5000/api`. Include the `/api` part.
 
-## React Compiler
+## Where things are
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Folder | Contents |
+|---|---|
+| `src/pages/` | Login, dashboard, home, activities (`sanchuary.jsx`), profile and crisis page |
+| `src/components/` | Individual activities, charts and the crisis card |
+| `src/hooks/useMindfulTracker.jsx` | Tracks time spent in activities |
+| `src/utils/pwaRegister.js` | Registers the service worker |
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+PWA notes: [setup](PWA_SETUP.md) · [icons](ICON_GENERATION_GUIDE.md)
